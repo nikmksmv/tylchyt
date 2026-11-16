@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#526e65">
+  <meta name="description" content="ТЫЛЧЫТ — интерактивное приложение для изучения якутского языка и культуры народа саха.">
+  <title>ТЫЛЧЫТ — изучай язык саха</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home" aria-label="ТЫЛЧЫТ — главная">
+        <span class="brand-mark">ᛟ</span><span>ТЫЛЧЫТ</span>
+      </a>
+      <div class="sidebar-caption">ПУТЕШЕСТВИЕ В МИР САХА</div>
+      <nav class="side-nav" aria-label="Основная навигация">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Главная</button>
+        <button class="nav-link" data-page="learn"><span>✧</span> Обучение</button>
+        <button class="nav-link" data-page="dictionary"><span>▤</span> Мой словарь</button>
+        <button class="nav-link" data-page="culture"><span>❋</span> Культура саха</button>
+        <button class="nav-link" data-page="profile"><span>◉</span> Мой профиль</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-mascot"><img src="assets/mascot/kunchaan.svg" alt="Күнчээн"><div><b>Күнчээн</b><small>Твой проводник</small></div></div>
+        <button class="theme-toggle" id="themeToggle"><span>◐</span> Сменить тему</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">ᛟ</span> ТЫЛЧЫТ</div>
+        <div class="breadcrumb" id="breadcrumb">Твоё путешествие начинается здесь</div>
+        <div class="top-actions">
+          <div class="xp-pill"><span>✦</span><b id="topXp">0 XP</b></div>
+          <button class="icon-button" id="topTheme" aria-label="Переключить тему">◐</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">САЛАМАТ БУОЛУҢ! · ПРИВЕТ!</span>
+            <h1>Привет! Я <em>Күнчээн!</em></h1>
+            <p>Изучай якутский язык легко и интересно. Маленькими шагами — к большим открытиям!</p>
+            <button class="primary-btn" data-go="learn">Начать обучение <span>→</span></button>
+            <div class="hero-stats">
+              <div><strong id="homeXp">0</strong><small>опыта XP</small></div>
+              <div><strong id="homeStreak">0 🔥</strong><small>дней подряд</small></div>
+              <div><strong id="homeLessons">0</strong><small>уроков пройдено</small></div>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="sun-disc"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <img src="assets/mascot/kunchaan.svg" alt="Белая сова Күнчээн" class="hero-owl" id="heroOwl">
+            <span class="floating-note note-one">ᐱ</span><span class="floating-note note-two">✦</span>
+            <div class="speech-bubble" id="mascotSpeech">Бүгүн үөрэнэбит!<small>Сегодня учимся!</small></div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">ТВОЙ МАЛЕНЬКИЙ ШАГ</span><h2>Продолжим?</h2></div><button class="text-btn" data-go="learn">Все уроки →</button></div>
+        <div class="home-grid">
+          <article class="word-day card">
+            <div class="card-topline"><span class="tag">СЛОВО ДНЯ</span><button class="round-action" id="wordFavorite" aria-label="Добавить слово в избранное">♡</button></div>
+            <div class="word-day-content"><div><div class="yakut-word" id="dailyYakut">күн</div><div class="word-translation" id="dailyRussian">солнце; день</div><p class="muted" id="dailyCategory">Природа Якутии</p></div><div class="word-sun">☼</div></div>
+            <button class="listen-btn" id="dailyListen">▶ Прослушать произношение</button>
+            <small class="audio-note" id="audioNote">Аудио можно добавить в папку assets/audio</small>
+          </article>
+          <article class="progress-card card">
+            <div class="card-topline"><span class="tag">ТВОЙ ПРОГРЕСС</span><span class="progress-icon">✧</span></div>
+            <div class="progress-number"><strong id="progressPercent">0%</strong><span>путь исследователя</span></div>
+            <div class="progress-track"><i id="homeProgressBar"></i></div>
+            <div class="progress-foot"><span id="knownWords">0 слов изучено</span><span id="nextLevel">Начинающий</span></div>
+            <div class="streak-strip"><span>🔥</span><div><b>Серия занятий</b><small id="streakText">Начни сегодня — серия начнётся!</small></div></div>
+          </article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">ОТКРОЙ НОВОЕ</span><h2>Твой маршрут</h2></div></div>
+        <div class="quick-levels" id="homeLevels"></div>
+      </section>
+
+      <section class="page" id="page-learn">
+        <div class="page-intro"><span class="eyebrow">УЧИСЬ И ИССЛЕДУЙ</span><h1>Карта обучения</h1><p>Выбирай тему, выполняй задания и собирай звёзды опыта.</p></div>
+        <div class="level-grid" id="levelGrid"></div>
+      </section>
+
+      <section class="page" id="page-lesson">
+        <div class="lesson-top"><button class="back-btn" id="exitLesson">← К темам</button><div class="lesson-progress"><span id="lessonStep">Задание 1 из 5</span><div class="progress-track"><i id="lessonBar"></i></div></div><div class="lesson-xp">✦ <b id="lessonXp">0</b></div></div>
+        <div class="lesson-layout">
+          <div class="lesson-mascot"><img src="assets/mascot/kunchaan.svg" id="lessonOwl" alt="Күнчээн"><div class="mascot-caption" id="mascotMood">Давай попробуем!</div></div>
+          <div class="quiz-card card" id="quizCard">
+            <span class="tag" id="quizType">ВЫБЕРИ ПЕРЕВОД</span>
+            <h2 id="quizPrompt">Что означает это слово?</h2>
+            <div id="quizBody"></div>
+            <div class="feedback" id="quizFeedback" aria-live="polite"></div>
+            <button class="primary-btn full-btn" id="checkAnswer" disabled>Проверить ответ</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-result">
+        <div class="result-card card">
+          <img src="assets/mascot/kunchaan.svg" alt="Праздничный Күнчээн" class="result-owl">
+          <span class="eyebrow">УРОК ЗАВЕРШЁН</span><h1>Ты молодец!</h1><p>Каждое новое слово приближает тебя к свободному общению.</p>
+          <div class="result-stats"><div><strong id="resultCorrect">0</strong><small>верных ответов</small></div><div><strong id="resultWrong">0</strong><small>ошибок</small></div><div><strong id="resultXp">+0</strong><small>получено XP</small></div></div>
+          <div class="result-actions"><button class="primary-btn" id="repeatLesson">Повторить урок</button><button class="secondary-btn" data-go="home">На главную</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-dictionary">
+        <div class="page-intro"><span class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ СЛОВ</span><h1>Мой словарь</h1><p>Сохраняй важные слова и возвращайся к ним в любое время.</p></div>
+        <div class="dictionary-tools"><label class="search-box"><span>⌕</span><input id="dictionarySearch" type="search" placeholder="Найти слово или перевод..."></label><select id="categoryFilter" aria-label="Фильтр по категории"><option value="all">Все темы</option></select><button class="filter-fav" id="favoritesOnly">♡ Избранное</button></div>
+        <div class="dictionary-count" id="dictionaryCount"></div><div class="dictionary-grid" id="dictionaryGrid"></div>
+      </section>
+
+      <section class="page" id="page-culture">
+        <div class="page-intro"><span class="eyebrow">НАСЛЕДИЕ И ТРАДИЦИИ</span><h1>Культура саха</h1><p>Знакомься с культурой, традициями и символами народа саха.</p></div>
+        <div class="culture-grid" id="cultureGrid"></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><span class="eyebrow">ТВОЙ ПУТЬ</span><h1>Мой профиль</h1></div>
+        <div class="profile-hero card"><img src="assets/mascot/kunchaan.svg" alt="Күнчээн"><div class="profile-main"><span class="tag">ИССЛЕДОВАТЕЛЬ САХА</span><h2 id="profileName">Мой профиль</h2><button class="text-btn" id="changeName">Изменить имя</button><div class="level-name" id="profileLevel">Начинающий</div><div class="profile-track progress-track"><i id="profileBar"></i></div><small id="profileNext">0 XP</small></div><div class="profile-total"><strong id="profileXp">0</strong><small>ОБЩИЙ XP</small></div></div>
+        <div class="profile-metrics"><div class="metric card"><span>📖</span><strong id="profileWords">0</strong><small>изучено слов</small></div><div class="metric card"><span>🏅</span><strong id="profileLessons">0</strong><small>завершено уроков</small></div><div class="metric card"><span>🔥</span><strong id="profileStreak">0</strong><small>дней подряд</small></div></div>
+        <div class="section-heading"><div><span class="eyebrow">ТВОИ НАГРАДЫ</span><h2>Достижения</h2></div></div><div class="achievements-grid" id="achievementsGrid"></div>
+        <div class="profile-settings card"><div><b>Управление прогрессом</b><small>Сброс удалит XP, серию и избранные слова на этом устройстве.</small></div><button class="danger-btn" id="resetProgress">Сбросить прогресс</button></div>
+      </section>
+
+      <footer class="footer"><span>ТЫЛЧЫТ · Твой путь в язык саха</span><span>Сделано с уважением к культуре народа саха ✦</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <button class="active" data-page="home"><span>⌂</span><small>Главная</small></button>
+    <button data-page="learn"><span>✧</span><small>Учиться</small></button>
+    <button data-page="dictionary"><span>▤</span><small>Словарь</small></button>
+    <button data-page="culture"><span>❋</span><small>Культура</small></button>
+    <button data-page="profile"><span>◉</span><small>Профиль</small></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal card"><button class="modal-close" id="closeModal" aria-label="Закрыть">×</button><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="welcome-overlay" id="welcomeOverlay"><div class="welcome-card card"><img src="assets/mascot/kunchaan.svg" alt="Күнчээн"><span class="eyebrow">ДОБРО ПОЖАЛОВАТЬ В ТЫЛЧЫТ</span><h1>Саха тылын үөрэн!</h1><p>Давай познакомимся! Как тебя зовут?</p><input id="welcomeName" maxlength="24" placeholder="Твоё имя"><button class="primary-btn full-btn" id="welcomeStart">Начать путешествие →</button><small>Имя и прогресс сохраняются только в этом браузере.</small></div></div>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
