@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#526e65">
-  <meta name="description" content="ТЫЛЧЫТ — интерактивное приложение для изучения якутского языка и культуры народа саха.">
-  <title>ТЫЛЧЫТ — изучай язык саха</title>
+  <meta name="description" content="ТЫЛДЬЫТ — интерактивное приложение для изучения якутского языка и культуры народа саха.">
+  <title>ТЫЛДЬЫТ — изучай язык саха</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -13,8 +13,8 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#" data-page="home" aria-label="ТЫЛЧЫТ — главная">
-        <span class="brand-mark">ᛟ</span><span>ТЫЛЧЫТ</span>
+      <a class="brand" href="#" data-page="home" aria-label="ТЫЛДЬЫТ — главная">
+        <span class="brand-mark">ᛟ</span><span>ТЫЛДЬЫТ</span>
       </a>
       <div class="sidebar-caption">ПУТЕШЕСТВИЕ В МИР САХА</div>
       <nav class="side-nav" aria-label="Основная навигация">
@@ -32,7 +32,7 @@
 
     <main class="main-content">
       <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark">ᛟ</span> ТЫЛЧЫТ</div>
+        <div class="mobile-brand"><span class="brand-mark">ᛟ</span> ТЫЛДЬЫТ</div>
         <div class="breadcrumb" id="breadcrumb">Твоё путешествие начинается здесь</div>
         <div class="top-actions">
           <div class="xp-pill"><span>✦</span><b id="topXp">0 XP</b></div>
@@ -43,7 +43,7 @@
       <section class="page active" id="page-home">
         <div class="hero-card">
           <div class="hero-copy">
-            <span class="eyebrow">ДОРООБО! · ПРИВЕТ!</span>
+            <span class="eyebrow">ДОРООБО!</span>
             <h1>Привет! Я <em>Күнчээн!</em></h1>
             <p>Изучай якутский язык легко и интересно. Маленькими шагами — к большим открытиям!</p>
             <button class="primary-btn" data-go="learn">Начать обучение <span>→</span></button>
@@ -128,7 +128,7 @@
         <div class="profile-settings card"><div><b>Управление прогрессом</b><small>Сброс удалит XP, серию и избранные слова на этом устройстве.</small></div><button class="danger-btn" id="resetProgress">Сбросить прогресс</button></div>
       </section>
 
-      <footer class="footer"><span>ТЫЛЧЫТ · Твой путь в язык саха</span><span>Сделано с уважением к культуре народа саха ✦</span></footer>
+      <footer class="footer"><span>ТЫЛДЬЫТ · Твой путь в язык саха</span><span>Сделано с уважением к культуре народа саха ✦</span></footer>
     </main>
   </div>
 
@@ -142,7 +142,7 @@
 
   <div class="modal-backdrop" id="modalBackdrop"><div class="modal card"><button class="modal-close" id="closeModal" aria-label="Закрыть">×</button><div id="modalContent"></div></div></div>
   <div class="toast" id="toast" role="status"></div>
-  <div class="welcome-overlay" id="welcomeOverlay"><div class="welcome-card card"><img src="assets/mascot/kunchaan.png" alt="Күнчээн"><span class="eyebrow">ДОБРО ПОЖАЛОВАТЬ В ТЫЛЧЫТ</span><h1>Саха тылын үөрэн!</h1><p>Давай познакомимся! Как тебя зовут?</p><input id="welcomeName" maxlength="24" placeholder="Твоё имя"><button class="primary-btn full-btn" id="welcomeStart">Начать путешествие →</button><small>Имя и прогресс сохраняются только в этом браузере.</small></div></div>
+  <div class="welcome-overlay" id="welcomeOverlay"><div class="welcome-card card"><img src="assets/mascot/kunchaan.png" alt="Күнчээн"><span class="eyebrow">ДОБРО ПОЖАЛОВАТЬ В ТЫЛДЬЫТ</span><h1>САХА ТЫЛЫН ҮӨРЭТИЭХХЭ</h1><p>Давай познакомимся! Как тебя зовут?</p><input id="welcomeName" maxlength="24" placeholder="Твоё имя"><button class="primary-btn full-btn" id="welcomeStart">Начать путешествие →</button><small>Имя и прогресс сохраняются только в этом браузере.</small></div></div>
 
   <script src="words.js"></script>
   <script src="script.js"></script>
